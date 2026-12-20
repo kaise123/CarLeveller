@@ -87,3 +87,7 @@ If Gradle reports `Unable to establish loopback connection`, add
 Protocol sources: [BLE 5.0 protocol](https://wit-motion.gitbook.io/witmotion-sdk/ble-5.0-protocol/bluetooth-5.0-communication-protocol),
 [standard registers](https://wit-motion.gitbook.io/witmotion-sdk/wit-standard-protocol/wit-standard-communication-protocol),
 [official samples](https://github.com/WITMOTION/WitBluetooth_BWT901BLE5_0).
+
+## License
+
+[MIT](LICENSE)

@@ -13,11 +13,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.sp
+import com.carleveller.BuildConfig
 import com.carleveller.data.AppSettings
 import com.carleveller.data.VehicleProfile
 import kotlin.math.max
 
 private const val MIN_AMBER_GAP = 0.5
+private const val PRIVACY_URL = "github.com/kaise123/CarLeveller/blob/main/PRIVACY.md"
 
 @Composable
 fun SettingsScreen(
@@ -69,6 +71,17 @@ fun SettingsScreen(
         Stepper("Seconds", settings.smoothingSeconds, " s", 0.1, 0.0..3.0) { v -> actions.update { it.copy(smoothingSeconds = v) } }
     }
     if (!noSensor) SensorPanel(settings, scan, actions)
+    Section("About and privacy") {
+        Note("CarLeveller ${BuildConfig.VERSION_NAME}", Palette.text)
+        Note("Unofficial app. Not made or endorsed by WitMotion.")
+        Note(
+            "Privacy: the app has no internet access and sends nothing to the developer or anyone else. Settings, calibrations " +
+                "and the chosen sensor's name and address stay on this phone until you change them, clear the app's data or uninstall it. " +
+                "Bluetooth is used only to find and talk to the sensor. Android 11 and older require location permission for that; " +
+                "your location is never read.",
+        )
+        Note("Full policy and contact: $PRIVACY_URL")
+    }
 }
 
 @Composable

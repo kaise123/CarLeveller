@@ -3,6 +3,9 @@
 An Android app for parking a car so its roof-top tent is flat. It reads tilt over Bluetooth from a
 WitMotion WT9011DCL-BT50 sensor. Needs Android 8 or newer.
 
+Unofficial: not made or endorsed by WitMotion. The app has no internet access; see the
+[privacy policy](PRIVACY.md).
+
 ## Using it
 
 1. Download the APK from [Releases](https://github.com/kaise123/CarLeveller/releases/latest) and install
@@ -80,6 +83,9 @@ gradlew.bat assembleDebug testDebugUnitTest lintDebug
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk` and screenshots of every screen to
 `app/build/screenshots`.
+
+For Google Play, `gradlew.bat bundleRelease` followed by `tools/sign-release.ps1` makes a signed
+`app/build/CarLeveller-release.aab`. The listing text and graphics are in [store](store/listing.md).
 
 If Gradle reports `Unable to establish loopback connection`, add
 `-Djdk.net.unixdomain.tmpdir=C:/some/short/folder` to `JAVA_TOOL_OPTIONS`.

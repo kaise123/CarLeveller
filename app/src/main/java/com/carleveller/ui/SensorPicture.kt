@@ -26,7 +26,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
@@ -89,9 +88,9 @@ private fun DrawScope.drawFace(measurer: TextMeasurer, c: Offset) {
     drawRect(labelTop, Offset(left + 10, top + 32), Size(74f, 20f))
     // Sized in drawing units, so it must ignore the phone's own density and font size.
     val logo = measurer.measure(
-        "WIT", TextStyle(Color.White, 24.sp, FontWeight.Black, FontStyle.Italic), density = Density(1f, 1f),
+        "LOGO", TextStyle(Color.White, 20.sp, FontWeight.Black), density = Density(1f, 1f),
     )
-    drawText(logo, topLeft = Offset(c.x - logo.size.width / 2f, top + 18))
+    drawText(logo, topLeft = Offset(c.x - logo.size.width / 2f, top + 21))
     drawCircle(Color.White, 12f, Offset(c.x, c.y + 9), style = Stroke(2f))
     drawCircle(Color.White, 5f, Offset(c.x, c.y + 9), style = Stroke(1.5f))
     drawCircle(light, 4f, Offset(left + 73, c.y + 32))
